@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ satisfy $4\\nmid d$.",
+      "id": "dimension",
+      "lean_fragment": "  ∀ d : ℕ, ∀ hd : 2 ≤ d, ¬ 4 ∣ d →\n    letI : NeZero d := ⟨by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $w$ be a primitive $d$th root of unity in $\\mathbb C$ and let $\\alpha\\in(\\mathbb Z/d\\mathbb Z)^\\times$.",
+      "id": "root-and-unit",
+      "lean_fragment": "    ∀ w : ℂ, IsPrimitiveRoot w d → ∀ α : (ZMod d)ˣ, ∀ a : ZMod d → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the standard basis $(e_j)_{j\\in\\mathbb Z/d\\mathbb Z}$ of $V=\\mathbb C^d$, define $Xe_j=e_{j+1}$ and $Ze_j=w^j e_j$.",
+      "id": "shift-and-clock",
+      "lean_fragment": "noncomputable def GalindoRowellPauli.shift (d : ℕ) :\n    Matrix (ZMod d) (ZMod d) ℂ :=\n  fun i j => if i - j = 1 then 1 else 0\n\nnoncomputable def GalindoRowellPauli.clock (w : ℂ) (d : ℕ) :\n    Matrix (ZMod d) (ZMod d) ℂ :=\n  Matrix.diagonal fun j => w ^ j.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $P_\\alpha=X\\otimes Z^\\alpha$ and $\\tau_\\alpha(s,t)=w^{\\alpha st}$.",
+      "id": "direction-and-pairing",
+      "lean_fragment": "noncomputable def GalindoRowellPauli.direction {d : ℕ} [NeZero d]\n    (w : ℂ) (α : (ZMod d)ˣ) :\n    Matrix (ZMod d × ZMod d) (ZMod d × ZMod d) ℂ :=\n  GalindoRowellPauli.shift d ⊗ₖ\n    (GalindoRowellPauli.clock w d ^ (α : ZMod d).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a coefficient vector $a=(a_t)_{t\\in\\mathbb Z/d\\mathbb Z}$ with $a_0=1$ and $|a_t|=1$ for every $t$",
+      "id": "normalized-coefficients",
+      "lean_fragment": "    ∀ w : ℂ, IsPrimitiveRoot w d → ∀ α : (ZMod d)ˣ, ∀ a : ZMod d → ℂ,\n      a 0 = 1 → (∀ t, ‖a t‖ = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R=R_\\alpha(a)=\\sum_{t\\in\\mathbb Z/d\\mathbb Z}a_t P_\\alpha^t.",
+      "id": "cyclic-operator",
+      "lean_fragment": "noncomputable def GalindoRowellPauli.operator {d : ℕ} [NeZero d]\n    (w : ℂ) (α : (ZMod d)ˣ) (a : ZMod d → ℂ) :\n    Matrix (ZMod d × ZMod d) (ZMod d × ZMod d) ℂ :=\n  ∑ t : ZMod d, a t • GalindoRowellPauli.direction w α ^ t.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(R\\otimes I)(I\\otimes R)(R\\otimes I)=(I\\otimes R)(R\\otimes I)(I\\otimes R).",
+      "id": "braid",
+      "lean_fragment": "def GalindoRowellPauli.braidYBE {d : ℕ} [NeZero d]\n    (r : Matrix (ZMod d × ZMod d) (ZMod d × ZMod d) ℂ) : Prop :=\n  let left := Matrix.reindex (Equiv.prodAssoc _ _ _) (Equiv.prodAssoc _ _ _)\n    (r ⊗ₖ (1 : Matrix (ZMod d) (ZMod d) ℂ))\n  let right := (1 : Matrix (ZMod d) (ZMod d) ℂ) ⊗ₖ r\n  left * right * left = right * left * right",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $R$ is projectively unitary, meaning $cR$ is unitary for some $c\\in\\mathbb C^\\times$",
+      "id": "projective-unitarity",
+      "lean_fragment": "def GalindoRowellPauli.projectivelyUnitary {d : ℕ} [NeZero d]\n    (r : Matrix (ZMod d × ZMod d) (ZMod d × ZMod d) ℂ) : Prop :=\n  ∃ c : ℂ, c ≠ 0 ∧ c • r ∈ Matrix.unitaryGroup _ ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there be a single sign $\\varepsilon\\in\\{+1,-1\\}$ such that\n$$\na_{s+t}=a_s a_t\\,\\tau_\\alpha(s,t)^\\varepsilon\n\\qquad\\text{for every }s,t\\in\\mathbb Z/d\\mathbb Z?\n$$",
+      "id": "global-sign",
+      "lean_fragment": "      ∃ ε : ZMod d, (ε = 1 ∨ ε = -1) ∧\n        ∀ s t, a (s + t) = a s * a t * w ^ (ε * (α : ZMod d) * s * t).val",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eefb51a096c2c02d01f883dac428e26e81e67dca",
+  "reading": {
+    "en": {
+      "contribution": "The formalization isolates the universal signed polarization implication using complex matrices on two and three tensor factors and a residue-indexed coefficient vector.",
+      "credit": "César Galindo and Eric C. Rowell posed Conjecture 10.6 in arXiv:2608.16865v1 and reported the Computation 10.3 cases. The pinned TrureTuring declaration supplies the later dimension-fifteen refutation.",
+      "motivation": "The conjecture asks whether a braid solution in a fixed Pauli direction with normalized unit-modulus coefficients and a unitary scaling must have a single Gaussian polarization sign.",
+      "statement": "Let $d\\ge 2$ satisfy $4\\nmid d$. Let $w$ be a primitive $d$th root of unity in $\\mathbb C$ and let $\\alpha\\in(\\mathbb Z/d\\mathbb Z)^\\times$. On the standard basis $(e_j)_{j\\in\\mathbb Z/d\\mathbb Z}$ of $V=\\mathbb C^d$, define $Xe_j=e_{j+1}$ and $Ze_j=w^j e_j$. Put $P_\\alpha=X\\otimes Z^\\alpha$ and $\\tau_\\alpha(s,t)=w^{\\alpha st}$.\n\nFor a coefficient vector $a=(a_t)_{t\\in\\mathbb Z/d\\mathbb Z}$ with $a_0=1$ and $|a_t|=1$ for every $t$, put\n$$\nR=R_\\alpha(a)=\\sum_{t\\in\\mathbb Z/d\\mathbb Z}a_t P_\\alpha^t.\n$$\nSuppose $R$ is projectively unitary, meaning $cR$ is unitary for some $c\\in\\mathbb C^\\times$, and satisfies the braid form of the Yang–Baxter equation on $V^{\\otimes 3}$:\n$$\n(R\\otimes I)(I\\otimes R)(R\\otimes I)=(I\\otimes R)(R\\otimes I)(I\\otimes R).\n$$\nMust there be a single sign $\\varepsilon\\in\\{+1,-1\\}$ such that\n$$\na_{s+t}=a_s a_t\\,\\tau_\\alpha(s,t)^\\varepsilon\n\\qquad\\text{for every }s,t\\in\\mathbb Z/d\\mathbb Z?\n$$",
+      "title": "Galindo–Rowell Conjecture 10.6 on rigidity in fixed Pauli directions"
+    },
+    "zh": {
+      "contribution": "形式化用剩余类索引系数以及二重、三重张量空间上的复矩阵，保留原猜想关于统一极化符号的全称蕴含。",
+      "credit": "César Galindo 与 Eric C. Rowell 在 arXiv:2608.16865v1 提出猜想 10.6，并报告计算 10.3 的低维结果。TrureTuring 的固定声明给出后续的十五维否证。",
+      "motivation": "猜想询问固定 Pauli 方向上、系数已归一且逐项模长为一的编织解，在可以缩放为酉算子时，是否必有一个统一的高斯极化符号。",
+      "statement": "设 $d\\ge 2$ 且 $4\\nmid d$，取复数域中的本原 $d$ 次单位根 $w$ 及 $\\alpha\\in(\\mathbb Z/d\\mathbb Z)^\\times$。在 $V=\\mathbb C^d$ 的标准基 $(e_j)_{j\\in\\mathbb Z/d\\mathbb Z}$ 上定义 $Xe_j=e_{j+1}$、$Ze_j=w^j e_j$。令 $P_\\alpha=X\\otimes Z^\\alpha$，并令 $\\tau_\\alpha(s,t)=w^{\\alpha st}$。\n\n取系数向量 $a=(a_t)_{t\\in\\mathbb Z/d\\mathbb Z}$，满足 $a_0=1$ 且对所有 $t$ 有 $|a_t|=1$。令\n$$\nR=R_\\alpha(a)=\\sum_{t\\in\\mathbb Z/d\\mathbb Z}a_t P_\\alpha^t.\n$$\n假设 $R$ 是射影酉的，即存在 $c\\in\\mathbb C^\\times$ 使 $cR$ 为酉算子，并且 $R$ 在 $V^{\\otimes 3}$ 上满足编织形式的杨–巴克斯特方程\n$$\n(R\\otimes I)(I\\otimes R)(R\\otimes I)=(I\\otimes R)(R\\otimes I)(I\\otimes R).\n$$\n是否一定存在同一个符号 $\\varepsilon\\in\\{+1,-1\\}$，使下式对所有 $s,t\\in\\mathbb Z/d\\mathbb Z$ 成立？\n$$\na_{s+t}=a_s a_t\\,\\tau_\\alpha(s,t)^\\varepsilon.\n$$",
+      "title": "Galindo–Rowell 猜想 10.6：固定 Pauli 方向上的系数刚性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043721-825A-GalindoRowellPauliDirectionRigidity",
+  "review_scope": {
+    "boundary_cases": "The source includes dimension two, where the two signs have identical residue classes. The lower bound excludes zero and one, and the divisibility restriction excludes every multiple of four. A zero argument in the polarization law yields the normalized identity.",
+    "correspondence": {
+      "conclusion": "An existential sign from plus one or minus one precedes the universal pair of residue indices. The complex identity multiplies a(s)a(t) by w raised to the product of the sign, alpha, s and t.",
+      "correspondence": "The English frozen manuscript reproduces the decoded English request. The returned Chinese publication content has the same domains and quantifier order. The Lean target unfolds the displayed operators and law. The root may vary as in section 10. With the standard root convention, replacing alpha by k times alpha absorbs the change w to the kth power for each unit k.",
+      "definitions": "The forward shift and diagonal clock define the ordered Kronecker direction. Its cyclic powers form the coefficient sum. Adjacent placements act on a common triple index, and scalar membership in the complex unitary group defines projective unitarity.",
+      "hypotheses": "For each natural d at least two with 4 not dividing d, a complex primitive dth root and a residue unit determine a fixed direction. A coefficient vector has a(0) equal to one and unit norm at every index, and its operator satisfies the braid equality and projective unitarity.",
+      "reviewer": "site-review-vluKVcXDpFH4GblkHbGpNxLlIX1_QJH56wASCdn2fnU",
+      "scope": "The target covers the displayed fixed-direction implication for every allowed dimension and coefficient vector. The character and pairing-preserving automorphism sentence on page 43 restates the same signed polarization claim. Computation 10.3 supplies evidence in its listed cases, and the dimension-fifteen refutation is credited to TrureTuring.",
+      "source_statement": "Conjecture 10.6 of Galindo and Rowell, arXiv:2608.16865v1, section 10.2.7, page 43. Section 10 fixes primitive-root notation on page 40. Definition 10.1 and section 10.2.1 are on page 41, and equation (2.1) is on page 4."
+    },
+    "dependencies": "The correspondence uses section 10 for primitive-root notation, Definition 10.1 for the phase torus, equation (2.1) for braid order, and periodicity of the shift, clock and root for natural representative exponents. The target uses Mathlib matrix operations and primitives.",
+    "domains": "The dimension is natural, the root and coefficients are complex, alpha is a unit in ZMod d, and all vector and matrix indices are residues or Cartesian products of residues.",
+    "nonvacuity": "The construction recorded by the pinned TrureTuring declaration instantiates all hypotheses at dimension fifteen with alpha one and the normalized quadratic phase of exponent 2t squared.",
+    "preparer": "site-publication-eefb51a096c2c02d01f883dac428e26e81e67dca",
+    "reviewer": "site-review-vluKVcXDpFH4GblkHbGpNxLlIX1_QJH56wASCdn2fnU",
+    "source_sha256": "a32257d5d8256eb2bcfff87ef553d4adff989a00e5a08cfec69e3d1e0c9bd6b6",
+    "target_digest": "071aff6ec5ec59600cf0b6476356e494d139a68aae2469c3ba5bfcfe57f3cbe2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "César Galindo",
+      "Eric C. Rowell"
+    ],
+    "locator": "arXiv:2608.16865v1. §10.2.7, p. 43, Conjecture 10.6, displayed polarization identity. The shift, clock, and coefficient torus are defined in §10.2.1 and Definition 10.1, p. 41. The braid equation is (2.1), p. 4.",
+    "path": "README.md",
+    "prior_credit": "Galindo and Rowell report exact results for d = 2, 3, 5, 6, 7, 9, 10, 11 in Computation 10.3. The fixed TrureTuring declaration result refutes the full assertion in dimension 15.",
+    "revision": "eefb51a096c2c02d01f883dac428e26e81e67dca",
+    "sha256": "a32257d5d8256eb2bcfff87ef553d4adff989a00e5a08cfec69e3d1e0c9bd6b6"
+  },
+  "source_digest": "a32257d5d8256eb2bcfff87ef553d4adff989a00e5a08cfec69e3d1e0c9bd6b6",
+  "sources": {
+    "README.md": {
+      "sha256": "a32257d5d8256eb2bcfff87ef553d4adff989a00e5a08cfec69e3d1e0c9bd6b6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Kronecker\nopen Matrix\n\n/-- Matrix rows index outputs and columns index inputs. -/\nnoncomputable def GalindoRowellPauli.shift (d : ℕ) :\n    Matrix (ZMod d) (ZMod d) ℂ :=\n  fun i j => if i - j = 1 then 1 else 0\n\nnoncomputable def GalindoRowellPauli.clock (w : ℂ) (d : ℕ) :\n    Matrix (ZMod d) (ZMod d) ℂ :=\n  Matrix.diagonal fun j => w ^ j.val\n\nnoncomputable def GalindoRowellPauli.direction {d : ℕ} [NeZero d]\n    (w : ℂ) (α : (ZMod d)ˣ) :\n    Matrix (ZMod d × ZMod d) (ZMod d × ZMod d) ℂ :=\n  GalindoRowellPauli.shift d ⊗ₖ\n    (GalindoRowellPauli.clock w d ^ (α : ZMod d).val)\n\nnoncomputable def GalindoRowellPauli.operator {d : ℕ} [NeZero d]\n    (w : ℂ) (α : (ZMod d)ˣ) (a : ZMod d → ℂ) :\n    Matrix (ZMod d × ZMod d) (ZMod d × ZMod d) ℂ :=\n  ∑ t : ZMod d, a t • GalindoRowellPauli.direction w α ^ t.val\n\ndef GalindoRowellPauli.braidYBE {d : ℕ} [NeZero d]\n    (r : Matrix (ZMod d × ZMod d) (ZMod d × ZMod d) ℂ) : Prop :=\n  let left := Matrix.reindex (Equiv.prodAssoc _ _ _) (Equiv.prodAssoc _ _ _)\n    (r ⊗ₖ (1 : Matrix (ZMod d) (ZMod d) ℂ))\n  let right := (1 : Matrix (ZMod d) (ZMod d) ℂ) ⊗ₖ r\n  left * right * left = right * left * right\n\ndef GalindoRowellPauli.projectivelyUnitary {d : ℕ} [NeZero d]\n    (r : Matrix (ZMod d × ZMod d) (ZMod d × ZMod d) ℂ) : Prop :=\n  ∃ c : ℂ, c ≠ 0 ∧ c • r ∈ Matrix.unitaryGroup _ ℂ\n\n/-- Galindo–Rowell Conjecture 10.6, arXiv:2608.16865v1, p. 43. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, ∀ hd : 2 ≤ d, ¬ 4 ∣ d →\n    letI : NeZero d := ⟨by omega⟩\n    ∀ w : ℂ, IsPrimitiveRoot w d → ∀ α : (ZMod d)ˣ, ∀ a : ZMod d → ℂ,\n      a 0 = 1 → (∀ t, ‖a t‖ = 1) →\n      GalindoRowellPauli.braidYBE (GalindoRowellPauli.operator w α a) →\n      GalindoRowellPauli.projectivelyUnitary (GalindoRowellPauli.operator w α a) →\n      ∃ ε : ZMod d, (ε = 1 ∨ ε = -1) ∧\n        ∀ s t, a (s + t) = a s * a t * w ^ (ε * (α : ZMod d) * s * t).val\n",
+    "state": "preparing",
+    "target_digest": "071aff6ec5ec59600cf0b6476356e494d139a68aae2469c3ba5bfcfe57f3cbe2"
+  },
+  "target_id": "proposition"
+}
