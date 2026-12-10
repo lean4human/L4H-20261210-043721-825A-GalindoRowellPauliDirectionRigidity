@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-043721-825A-GalindoRowellPauliDirectionRigidity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge 2$ satisfy $4\\nmid d$. Let $w$ be a primitive $d$th root of unity in $\\mathbb C$ and let $\\alpha\\in(\\mathbb Z/d\\mathbb Z)^\\times$. On the standard basis $(e_j)_{j\\in\\mathbb Z/d\\mathbb Z}$ of $V=\\mathbb C^d$, define $Xe_j=e_{j+1}$ and $Ze_j=w^j e_j$. Put $P_\\alpha=X\\otimes Z^\\alpha$ and $\\tau_\\alpha(s,t)=w^{\\alpha st}$.\n\nFor a coefficient vector $a=(a_t)_{t\\in\\mathbb Z/d\\mathbb Z}$ with $a_0=1$ and $|a_t|=1$ for every $t$, put\n$$\nR=R_\\alpha(a)=\\sum_{t\\in\\mathbb Z/d\\mathbb Z}a_t P_\\alpha^t.\n$$\nSuppose $R$ is projectively unitary, meaning $cR$ is unitary for some $c\\in\\mathbb C^\\times$, and satisfies the braid form of the Yang–Baxter equation on $V^{\\otimes 3}$:\n$$\n(R\\otimes I)(I\\otimes R)(R\\otimes I)=(I\\otimes R)(R\\otimes I)(I\\otimes R).\n$$\nMust there be a single sign $\\varepsilon\\in\\{+1,-1\\}$ such that\n$$\na_{s+t}=a_s a_t\\,\\tau_\\alpha(s,t)^\\varepsilon\n\\qquad\\text{for every }s,t\\in\\mathbb Z/d\\mathbb Z?\n$$",
+          "title": "Galindo–Rowell Conjecture 10.6 on rigidity in fixed Pauli directions",
+          "value": "The conjecture distinguishes fixed-direction coefficient rigidity from equivalence of represented operators. It asks whether the braid and unitarity constraints on the normalized phase torus force one global Gaussian polarization sign."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 2$ 且 $4\\nmid d$，取复数域中的本原 $d$ 次单位根 $w$ 及 $\\alpha\\in(\\mathbb Z/d\\mathbb Z)^\\times$。在 $V=\\mathbb C^d$ 的标准基 $(e_j)_{j\\in\\mathbb Z/d\\mathbb Z}$ 上定义 $Xe_j=e_{j+1}$、$Ze_j=w^j e_j$。令 $P_\\alpha=X\\otimes Z^\\alpha$，并令 $\\tau_\\alpha(s,t)=w^{\\alpha st}$。\n\n取系数向量 $a=(a_t)_{t\\in\\mathbb Z/d\\mathbb Z}$，满足 $a_0=1$ 且对所有 $t$ 有 $|a_t|=1$。令\n$$\nR=R_\\alpha(a)=\\sum_{t\\in\\mathbb Z/d\\mathbb Z}a_t P_\\alpha^t.\n$$\n假设 $R$ 是射影酉的，即存在 $c\\in\\mathbb C^\\times$ 使 $cR$ 为酉算子，并且 $R$ 在 $V^{\\otimes 3}$ 上满足编织形式的杨–巴克斯特方程\n$$\n(R\\otimes I)(I\\otimes R)(R\\otimes I)=(I\\otimes R)(R\\otimes I)(I\\otimes R).\n$$\n是否一定存在同一个符号 $\\varepsilon\\in\\{+1,-1\\}$，使下式对所有 $s,t\\in\\mathbb Z/d\\mathbb Z$ 成立？\n$$\na_{s+t}=a_s a_t\\,\\tau_\\alpha(s,t)^\\varepsilon.\n$$",
+          "title": "Galindo–Rowell 猜想 10.6：固定 Pauli 方向上的系数刚性",
+          "value": "此猜想针对固定 Pauli 方向上的系数，询问在归一化的系数相位环面上，编织方程与酉性条件是否迫使高斯极化只取一个全局符号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "César Galindo",
+          "Eric C. Rowell"
+        ],
+        "locator": "arXiv:2608.16865v1. §10.2.7, p. 43, Conjecture 10.6, displayed polarization identity. The shift, clock, and coefficient torus are defined in §10.2.1 and Definition 10.1, p. 41. The braid equation is (2.1), p. 4.",
+        "path": "README.md",
+        "prior_credit": "Galindo and Rowell report exact results for d = 2, 3, 5, 6, 7, 9, 10, 11 in Computation 10.3. The fixed TrureTuring declaration result refutes the full assertion in dimension 15.",
+        "revision": "eefb51a096c2c02d01f883dac428e26e81e67dca",
+        "sha256": "a32257d5d8256eb2bcfff87ef553d4adff989a00e5a08cfec69e3d1e0c9bd6b6"
+      },
+      "state": "preparing",
+      "target_digest": "071aff6ec5ec59600cf0b6476356e494d139a68aae2469c3ba5bfcfe57f3cbe2"
+    }
+  }
 }
