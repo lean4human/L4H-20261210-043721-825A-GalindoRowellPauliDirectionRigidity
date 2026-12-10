@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two and dimensions congruent to two modulo four are included. Zero, one and multiples of four are excluded.",
+      "clause": "dimension",
+      "conclusion": "For each allowed dimension the target continues to all root, direction and coefficient data and concludes the signed law.",
+      "definitions": "ZMod d is the cyclic residue ring of the local dimension d.",
+      "dependencies": "The lower bound supplies NeZero d for the finite residue type and the finite matrix operations.",
+      "hypotheses": "The dependent lower-bound proof and the divisibility implication encode d at least two and 4 not dividing d.",
+      "nonvacuity": "Both numerical hypotheses hold for dimension fifteen, which the cited refutation instantiates with admissible data.",
+      "quantifiers": "The dimension ranges over every natural number satisfying the two constraints.",
+      "scope_and_credit": "Both restrictions come from Galindo and Rowell, Conjecture 10.6, page 43. Dimension eight falls outside this conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d equal to two the only unit is one. In composite dimensions the units type excludes noninvertible nonzero residues.",
+      "clause": "root-and-unit",
+      "conclusion": "The same w and alpha enter the operator and the polarization exponent for that instance of the conjecture.",
+      "definitions": "IsPrimitiveRoot w d specifies the exact order. The units type supplies the invertible class used as alpha.",
+      "dependencies": "Primitivity yields w to the power d equal to one, so replacing an exponent by its residue preserves the power.",
+      "hypotheses": "Primitivity is a hypothesis on w, while membership in the units type supplies invertibility of alpha.",
+      "nonvacuity": "The standard exponential gives a primitive root for each allowed d, and the residue class one is an available unit.",
+      "quantifiers": "The target quantifies over every complex primitive root of order d and every residue-ring unit at that dimension.",
+      "scope_and_credit": "Section 10, page 40 chooses a primitive root and Conjecture 10.6 chooses a unit alpha. Holding the standard root fixed is equivalent under reparametrizing alpha by a unit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index d minus one the shift sends the basis vector to index zero. At j equal to zero the clock factor is one.",
+      "clause": "shift-and-clock",
+      "conclusion": "The shift and the diagonal clock supply the two tensor factors used to define the fixed direction.",
+      "definitions": "Rows denote outputs, so entry one at i minus j equal to one implements the forward shift. The diagonal entry at j is w to j.val.",
+      "dependencies": "The matrix diagonal constructor gives the clock, and residue arithmetic supplies addition and subtraction for its companion shift.",
+      "hypotheses": "The root from the preceding hypothesis makes the diagonal power independent of the integer representative of j.",
+      "nonvacuity": "The shift is a permutation of the basis and every clock entry is a complex unit of modulus one.",
+      "quantifiers": "Both operators act on the standard basis indexed by all residues j modulo the same d.",
+      "scope_and_credit": "The conventions agree with section 10.2.1 on page 41, including the forward shift and the resulting relation ZX equal to wXZ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero index yields pairing value one. At alpha equal to one the fixed direction is X tensor Z.",
+      "clause": "direction-and-pairing",
+      "conclusion": "The direction enters the operator sum. The scalar pairing reappears in the last target line with the chosen sign multiplying its exponent.",
+      "definitions": "The Kronecker product places X in the first factor and the alpha power of Z in the second. The pairing is w to the product alpha s t.",
+      "dependencies": "The clock and shift definitions give Z to the power d and X to the power d equal to the identity, so their tensor also has period dividing d.",
+      "hypotheses": "The root hypothesis gives the clock period d. Its unit parameter and the residue indices make both displayed constructions well defined.",
+      "nonvacuity": "The direction has period dividing d, and the unit alpha equal to one gives the direction used by the recorded witness.",
+      "quantifiers": "The direction is attached to each universally selected unit alpha. The scalar pairing is defined on every residue pair.",
+      "scope_and_credit": "The ordered tensor and the unsigned pairing come from the opening display of Conjecture 10.6, page 43.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The norm hypothesis at index zero follows from a(0) equal to one, so including that index preserves the domain.",
+      "clause": "normalized-coefficients",
+      "conclusion": "The later Yang–Baxter and projective-unitarity hypotheses use the operator formed from these same coefficients.",
+      "definitions": "The coefficient vector is represented by its indexed values. Unit complex norm is coefficientwise unimodularity.",
+      "dependencies": "Complex norm is the absolute value in Definition 10.1. Unit modulus implies full support at every index.",
+      "hypotheses": "The target explicitly requires the value at zero to be one and the complex norm at every index to be one.",
+      "nonvacuity": "The established witness has a(0) equal to one and each a(t) a power of a primitive fifteenth root, hence unit modulus.",
+      "quantifiers": "The target allows every function from ZMod d to the complex numbers and imposes the norm equality at every residue.",
+      "scope_and_credit": "Definition 10.1 on page 41 defines the normalized coefficient phase torus. The source uses it in Conjecture 10.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The t equal to zero summand is the identity because a(0) is one. Replacing t by a congruent exponent leaves its matrix power unchanged.",
+      "clause": "cyclic-operator",
+      "conclusion": "Both operator hypotheses refer to this single R, with the same tensor ordering and coefficients as in the paper.",
+      "definitions": "The operator is a sum of scalar multiples of genuine matrix powers on the two-factor product index type.",
+      "dependencies": "Period dividing d for the direction makes natural representative exponents t.val agree with the cyclic powers.",
+      "hypotheses": "Dimension at least two supplies NeZero d for the finite sum. The operator used in the implication has the stipulated normalized coefficients.",
+      "nonvacuity": "Each admissible coefficient function defines a finite operator sum, including the dimension-fifteen coefficients in the pinned result.",
+      "quantifiers": "The finite sum takes each residue t once for the chosen w, alpha and coefficient function.",
+      "scope_and_credit": "The sum is the displayed R_alpha(a) on page 43 and agrees with the form before Galois normalization in section 10.2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension two the placement still uses three factors. The tensor degree three in the statement is the number of factors.",
+      "clause": "braid",
+      "conclusion": "Left-right-left equals right-left-right, in the order required by equation (2.1), as a matrix equality.",
+      "definitions": "The left placement is reindexed by prodAssoc into i,(j,k). The right placement already uses that same indexing.",
+      "dependencies": "The Kronecker product with the identity and reindexing of row and column indices implement the two adjacent placements.",
+      "hypotheses": "The target assumes braidYBE for the same R that also has to be projectively unitary.",
+      "nonvacuity": "The final instantiation of the pinned result supplies hybe for the dimension-fifteen coefficient vector.",
+      "quantifiers": "The braid equality is imposed on the operator built from the universally chosen coefficients, on the entire three-factor space.",
+      "scope_and_credit": "Equation (2.1) on page 4 gives the constant braid equation invoked by the wording of Conjecture 10.6 on page 43.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit condition c unequal to zero represents a complex unit. Choosing one permits an already unitary R.",
+      "clause": "projective-unitarity",
+      "conclusion": "The target assumes existence of a unitary scaling and then asserts the coefficient polarization law.",
+      "definitions": "A scalar multiple of R belongs to the complex matrix unitary group, which expresses unitarity on the two-factor space.",
+      "dependencies": "The matrix scalar action and Matrix.unitaryGroup implement ordinary complex scalar multiplication and unitary membership.",
+      "hypotheses": "This hypothesis is imposed together with braid compatibility and coefficientwise unimodularity of the same input.",
+      "nonvacuity": "The upstream result supplies this hypothesis by unitary scaling of the dimension-fifteen operator.",
+      "quantifiers": "A nonzero complex scalar may depend on R. The target quantifies existentially over such scalars within the hypothesis.",
+      "scope_and_credit": "Conjecture 10.6 assumes projective unitarity on page 43. Definition 10.1 and the following paragraph on page 41 specify a separate coefficient condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either index is zero the equality follows from the normalization. At d equal to two the two integer signs induce the same residue and the same power.",
+      "clause": "global-sign",
+      "conclusion": "The output is an equality of complex coefficients a(s+t) and a(s)a(t) times the pairing raised to that one sign.",
+      "definitions": "The exponent is the residue of the product of the chosen sign, alpha, s and t. This gives the displayed signed pairing power.",
+      "dependencies": "Using the natural representative of the residue exponent preserves powers because w to the power d is one and w is nonzero.",
+      "hypotheses": "The sign conclusion follows all coefficient and operator hypotheses in the positive universal statement.",
+      "nonvacuity": "The fixed upstream counterexample meets all assumptions and violates both signs, giving a genuine instance of the universal assertion being tested.",
+      "quantifiers": "The existential sign is chosen once after fixing the input data and before universally quantifying over residue pairs s,t.",
+      "scope_and_credit": "Page 43 states the displayed law as the conjecture and gives signed Family I up to characters and pairing-preserving automorphisms as its equivalent wording. The formal target is the positive law.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd1251d75c6de55d0b2aa9c127a4c20af2e63f2b6c078e0a4af608420ab0d16a",
+  "repository": "lean4human/L4H-20261210-043721-825A-GalindoRowellPauliDirectionRigidity",
+  "reviewer_operation": "site-review-vluKVcXDpFH4GblkHbGpNxLlIX1_QJH56wASCdn2fnU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean cover every input and hypothesis in the displayed statement of Conjecture 10.6, including the dimension restriction, the choice of root and unit, the normalized coefficient phase torus, and both operator conditions. The same sign must work for every residue pair. The character and pairing-preserving automorphism sentence gives the authors’ equivalent Gaussian formulation: taking a ratio of two normalized phases of the same polarization yields a character, and a pairing-preserving reindexing preserves the law. The original conjecture and its low-dimensional evidence are credited to Galindo and Rowell, and the later counterexample is credited to TrureTuring.",
+  "source_digest": "a32257d5d8256eb2bcfff87ef553d4adff989a00e5a08cfec69e3d1e0c9bd6b6",
+  "target_id": "proposition"
+}

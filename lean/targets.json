@@ -24,6 +24,30 @@
           "value": "此猜想针对固定 Pauli 方向上的系数，询问在归一化的系数相位环面上，编织方程与酉性条件是否迫使高斯极化只取一个全局符号。"
         }
       },
+      "review": {
+        "boundary_cases": "The source includes dimension two, where the two signs have identical residue classes. The lower bound excludes zero and one, and the divisibility restriction excludes every multiple of four. A zero argument in the polarization law yields the normalized identity.",
+        "correspondence": {
+          "conclusion": "An existential sign from plus one or minus one precedes the universal pair of residue indices. The complex identity multiplies a(s)a(t) by w raised to the product of the sign, alpha, s and t.",
+          "correspondence": "The English frozen manuscript reproduces the decoded English request. The returned Chinese publication content has the same domains and quantifier order. The Lean target unfolds the displayed operators and law. The root may vary as in section 10. With the standard root convention, replacing alpha by k times alpha absorbs the change w to the kth power for each unit k.",
+          "definitions": "The forward shift and diagonal clock define the ordered Kronecker direction. Its cyclic powers form the coefficient sum. Adjacent placements act on a common triple index, and scalar membership in the complex unitary group defines projective unitarity.",
+          "hypotheses": "For each natural d at least two with 4 not dividing d, a complex primitive dth root and a residue unit determine a fixed direction. A coefficient vector has a(0) equal to one and unit norm at every index, and its operator satisfies the braid equality and projective unitarity.",
+          "reviewer": "site-review-vluKVcXDpFH4GblkHbGpNxLlIX1_QJH56wASCdn2fnU",
+          "scope": "The target covers the displayed fixed-direction implication for every allowed dimension and coefficient vector. The character and pairing-preserving automorphism sentence on page 43 restates the same signed polarization claim. Computation 10.3 supplies evidence in its listed cases, and the dimension-fifteen refutation is credited to TrureTuring.",
+          "source_statement": "Conjecture 10.6 of Galindo and Rowell, arXiv:2608.16865v1, section 10.2.7, page 43. Section 10 fixes primitive-root notation on page 40. Definition 10.1 and section 10.2.1 are on page 41, and equation (2.1) is on page 4."
+        },
+        "dependencies": "The correspondence uses section 10 for primitive-root notation, Definition 10.1 for the phase torus, equation (2.1) for braid order, and periodicity of the shift, clock and root for natural representative exponents. The target uses Mathlib matrix operations and primitives.",
+        "domains": "The dimension is natural, the root and coefficients are complex, alpha is a unit in ZMod d, and all vector and matrix indices are residues or Cartesian products of residues.",
+        "evidence": {
+          "audit_sha256": "a6e2123ce2cafbfa907724f701d52d7248ddf247b28ef2bd2e7834f763fa9f66",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd1251d75c6de55d0b2aa9c127a4c20af2e63f2b6c078e0a4af608420ab0d16a"
+        },
+        "nonvacuity": "The construction recorded by the pinned TrureTuring declaration instantiates all hypotheses at dimension fifteen with alpha one and the normalized quadratic phase of exponent 2t squared.",
+        "preparer": "site-publication-eefb51a096c2c02d01f883dac428e26e81e67dca",
+        "reviewer": "site-review-vluKVcXDpFH4GblkHbGpNxLlIX1_QJH56wASCdn2fnU",
+        "source_sha256": "a32257d5d8256eb2bcfff87ef553d4adff989a00e5a08cfec69e3d1e0c9bd6b6",
+        "target_digest": "071aff6ec5ec59600cf0b6476356e494d139a68aae2469c3ba5bfcfe57f3cbe2"
+      },
       "source": {
         "authors": [
           "César Galindo",
@@ -35,7 +59,7 @@
         "revision": "eefb51a096c2c02d01f883dac428e26e81e67dca",
         "sha256": "a32257d5d8256eb2bcfff87ef553d4adff989a00e5a08cfec69e3d1e0c9bd6b6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "071aff6ec5ec59600cf0b6476356e494d139a68aae2469c3ba5bfcfe57f3cbe2"
     }
   }
